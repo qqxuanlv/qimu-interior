@@ -6,7 +6,7 @@ const poses=[[0,1.15,0,.403,.647,1],[-1.65,.67,1.52,.29,.538,1.87],[-2.687,.988,
 export function viewer(el,compass,stop,ready){
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,5,-5,.5,60)
  const renderer=new T.WebGLRenderer({canvas:el,alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:true})
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+ renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;let shadowKey="";renderer.shadowMap.type=T.PCFSoftShadowMap
  const orbit=new OrbitControls(cam,el)
  orbit.minPolarAngle=.002;orbit.maxPolarAngle=1.37;orbit.maxZoom=5.3;orbit.minZoom=.52;orbit.enableDamping=true;orbit.dampingFactor=.15;orbit.zoomSpeed=1.12;orbit.rotateSpeed=.69;orbit.autoRotateSpeed=.87
  const {groups,recolor}=build(scene)
@@ -70,6 +70,7 @@ export function viewer(el,compass,stop,ready){
  g.visible=stage>=l&&(!s||s=='front'&&Math.cos(a)<-.18||s=='back'&&Math.cos(a)>-.16||s=='left'&&Math.sin(a)>-.16||s=='right'&&Math.sin(a)<-.16)
  if(h<.06&&s&&s!=='left'&&s!=='back')g.visible=false
  }
+ const key=groups.map(g=>+g.visible).join("");if(key!==shadowKey){renderer.shadowMap.needsUpdate=true;shadowKey=key}
  compass.style.transform='rotate('+a+'rad)'
  uni.span.value.set(sw/cam.zoom,sh/cam.zoom)
  renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null);renderer.render(post,planeCam)
@@ -88,7 +89,7 @@ export function viewer(el,compass,stop,ready){
  function cancel(){tween=null;if(orbit.autoRotate){orbit.autoRotate=false;stop()}}
  orbit.addEventListener('start',cancel);orbit.addEventListener('change',()=>dirty=true)
  const ro=new ResizeObserver(resize);ro.observe(el);resize();pose(0,true)
- function tick(now){frame=requestAnimationFrame(tick);if(!live)return
+ function tick(now){frame=requestAnimationFrame(tick);if(!live||document.hidden)return
  if(tween)tween(now);orbit.update();if(dirty)draw()}
  frame=requestAnimationFrame(tick)
  return {

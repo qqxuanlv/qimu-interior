@@ -1,6 +1,10 @@
 # 栖木空间 · 暖木之居
 
-[打开 3D 样板房](https://qqxuanlv.github.io/qimu-interior/)
+[打开 3D 样板房](https://qqxuanlv.github.io/qimu-interior/) · [下载剖切模型 GLB](https://qqxuanlv.github.io/qimu-interior/qimu.glb) · [手机二维码](mobile.png)
+
+![全屋预览](preview.jpg)
+
+GLB 对应默认配色的软装鸟瞰，按建筑结构、硬装和软装分组，保留开敞的两侧外墙。交互视角、实时阴影和切换功能见网页。
 
 以 10 m × 7.2 m、层高 2.8 m 的示例户型展示平面设计、空间建模、硬装和软装四个阶段。用于方案沟通，现场施工需另行测绘与深化。
 

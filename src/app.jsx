@@ -6,7 +6,7 @@ import {viewer,views} from './viewer'
 import {palettes} from './house'
 import Plan from './plan'
 const names=['平面设计','空间建模','硬装设计','软装设计'],icons=[Blueprint,Cube,Wall,Armchair]
-const descriptions=['入户后，左侧布置一字形厨房和四人餐桌。客厅靠长窗采光，卧室与卫生间分设独立入口。','按 10.0 × 7.2 米的室内轮廓建立白模。用鸟瞰和正俯视对照窗洞、隔墙及两个房门的位置。','客餐厅和卧室通铺木地板。玄关设通顶柜和随手置物台，卧室用木格栅收边，卫生间用玻璃隔开淋浴区。','浅色布艺沙发围合出客厅，双茶几与餐桌呼应。主卧用床尾毯和软包长凳延续客厅配色。']
+const descriptions=['入户后，左侧布置一字形厨房和四人餐桌。客厅靠长窗采光，卧室与卫生间分设独立入口。','按 10.0 × 7.2 米的室内轮廓建立白模。用鸟瞰和正俯视对照窗洞、隔墙及两个房门的位置。','客餐厅和卧室通铺木地板。玄关设通顶柜和随手置物台，卧室用木格栅收边，卫生间用玻璃隔开淋浴区。','布艺沙发围合出客厅，双茶几与餐桌呼应。主卧用床尾毯和软包长凳延续客厅配色。']
 const params=new URLSearchParams(location.search),get=(k,d,max)=>params.has(k)&&/^\d$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d
 const url='https://qqxuanlv.github.io/qimu-interior/'
 function Swatch({n}){return <span className="swatches">{[1,5,6].map(i=><i key={i} style={{background:palettes[n][i]}}/>)}</span>}
