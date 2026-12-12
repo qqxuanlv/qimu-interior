@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "name": "qimu-interior",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "esbuild": "0.25.5",
+    "qrcode": "1.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
+  }
+}
